@@ -129,6 +129,84 @@
         "reverses": [["sudo", "pacman", "-Runs", "swayidle"]]
       },
       {
+        "description": "Install power profiles",
+        "check": [
+          "systemctl",
+          "is-enabled",
+          "--quiet",
+          "power-profiles-daemon.service"
+        ],
+        "commands": [
+          ["sudo", "pacman", "-S", "power-profiles-daemon"],
+          [
+            "sudo",
+            "systemctl",
+            "enable",
+            "--now",
+            "power-profiles-daemon.service"
+          ]
+        ],
+        "reverses": [
+          [
+            "sudo",
+            "systemctl",
+            "disable",
+            "--now",
+            "power-profiles-daemon.service"
+          ],
+          ["sudo", "pacman", "-Runs", "power-profiles-daemon"]
+        ]
+      },
+      {
+        "description": "Install keyring",
+        "check": ["sh", "-c", "pacman -Q gnome-keyring >/dev/null 2>&1"],
+        "commands": [
+          ["sudo", "pacman", "-S", "gnome-keyring"],
+          [
+            "systemctl",
+            "--user",
+            "enable",
+            "--now",
+            "gnome-keyring-daemon.socket"
+          ]
+        ],
+        "reverses": [
+          [
+            "systemctl",
+            "--user",
+            "disable",
+            "--now",
+            "gnome-keyring-daemon.socket"
+          ],
+          ["sudo", "pacman", "-Runs", "gnome-keyring"]
+        ]
+      },
+      {
+        "description": "Unlock keyring on login",
+        "check": ["grep", "-q", "pam_gnome_keyring.so", "/etc/pam.d/login"],
+        "commands": [
+          [
+            "sudo",
+            "sed",
+            "-i",
+            "-e",
+            "/^auth .*system-local-login/a auth       optional     pam_gnome_keyring.so",
+            "-e",
+            "/^session .*system-local-login/a session    optional     pam_gnome_keyring.so auto_start",
+            "/etc/pam.d/login"
+          ]
+        ],
+        "reverses": [
+          [
+            "sudo",
+            "sed",
+            "-i",
+            "/pam_gnome_keyring\\.so/d",
+            "/etc/pam.d/login"
+          ]
+        ]
+      },
+      {
         "description": "Install audio packages",
         "check": [
           "sh",

@@ -1,0 +1,31 @@
+{
+  "default": {
+    "description": "Firewall",
+    "check": ["sh", "-c", "command -v ufw"]
+  },
+  "arch": {
+    "installs": [
+      {
+        "description": "Install ufw",
+        "check": ["sh", "-c", "command -v ufw"],
+        "commands": [["sudo", "pacman", "-S", "ufw"]],
+        "reverses": [["sudo", "pacman", "-Runs", "ufw"]]
+      },
+      {
+        "description": "Block incoming connections except SSH",
+        "check": ["systemctl", "is-enabled", "--quiet", "ufw.service"],
+        "commands": [
+          ["sudo", "ufw", "default", "deny", "incoming"],
+          ["sudo", "ufw", "default", "allow", "outgoing"],
+          ["sudo", "ufw", "limit", "22/tcp"],
+          ["sudo", "ufw", "--force", "enable"],
+          ["sudo", "systemctl", "enable", "--now", "ufw.service"]
+        ],
+        "reverses": [
+          ["sudo", "ufw", "disable"],
+          ["sudo", "systemctl", "disable", "--now", "ufw.service"]
+        ]
+      }
+    ]
+  }
+}

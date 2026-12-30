@@ -190,12 +190,12 @@ sudo systemctl enable sshd
 ## Before running install.sh
 
 - Install `paru` on Arch, see [Post-installation](#post-installation). The `asdf` and `niri` models need it.
-- Run `mkdir -p ~/.config`.
+- Run `mkdir -p ~/.config/environment.d`.
 - Move away any config that already exists, such as `~/.config/niri` or `~/.config/dms`. The wizard does not overwrite existing files.
 
 ## After running install.sh
 
-The wizard installs one model at a time. For the desktop, install `niri`, and also `nvidia` on laptops with Intel and NVIDIA graphics.
+The wizard installs one model at a time. For the desktop, install `niri`, and also `nvidia` on laptops with Intel and NVIDIA graphics. Install `ufw` for a firewall and `fcitx5` for Japanese input.
 
 ### Shell
 
@@ -244,6 +244,22 @@ Set the cursor for GTK apps:
 ```sh
 gsettings set org.gnome.desktop.interface cursor-theme Bibata-Modern-Classic
 ```
+
+### Firewall
+
+`ufw` blocks incoming connections except SSH. Allow other ports by hand, for example for Wormhole:
+
+```sh
+sudo ufw allow 47800
+```
+
+### Keyring
+
+Log out and back in after installing `niri`, so the keyring is unlocked with the login password.
+
+### Japanese input
+
+Log out and back in after installing `fcitx5`. Switch between English and Japanese with `Super+Space`.
 
 ### Wallpaper
 

@@ -146,7 +146,7 @@ layout {
     // preset-window-heights { }
 
     // You can change the default width of the new windows.
-    default-column-width { proportion 0.5; }
+    default-column-width { proportion 1.0; }
     // If you leave the brackets empty, the windows themselves will decide their initial width.
     // default-column-width {}
 
@@ -276,6 +276,10 @@ layout {
 // which may be more convenient to use.
 // See the binds section below for more spawn examples.
 
+workspace "main"
+workspace "terminal"
+workspace "browser"
+
 spawn-at-startup "~/.config/niri/scripts/idle-dim.sh" "run"
 
 // To run a shell command (with variables, pipes, etc.), use spawn-sh-at-startup:
@@ -358,6 +362,19 @@ window-rule {
     clip-to-geometry true
 }
 
+window-rule {
+    match app-id="^Alacritty$"
+    open-on-workspace "terminal"
+    open-focused true
+}
+
+window-rule {
+    match app-id="^(org\\.mozilla\\.)?firefox$"
+    exclude title="^Picture-in-Picture$"
+    open-on-workspace "browser"
+    open-focused true
+}
+
 binds {
     // Keys consist of modifiers separated by + signs, followed by an XKB key name
     // in the end. To find an XKB name for a particular key, you may use a program
@@ -379,6 +396,15 @@ binds {
     Mod+T hotkey-overlay-title="Open a Terminal: alacritty" { spawn "alacritty"; }
     Mod+D hotkey-overlay-title="Run an Application: DMS" { spawn "dms" "ipc" "call" "spotlight" "toggle"; }
     Super+Alt+L hotkey-overlay-title="Lock the Screen: DMS" { spawn "dms" "ipc" "call" "lock" "lock"; }
+
+    Mod+P hotkey-overlay-title="Clipboard History" { spawn "dms" "ipc" "call" "clipboard" "toggle"; }
+    Mod+X hotkey-overlay-title="Power Menu" { spawn "dms" "ipc" "call" "powermenu" "toggle"; }
+    Mod+N hotkey-overlay-title="Notifications" { spawn "dms" "ipc" "call" "notifications" "toggle"; }
+    Mod+Shift+N hotkey-overlay-title="Do Not Disturb" { spawn "dms" "ipc" "call" "notifications" "toggleDoNotDisturb"; }
+    Mod+A hotkey-overlay-title="Control Center" { spawn "dms" "ipc" "call" "control-center" "toggle"; }
+    Mod+S hotkey-overlay-title="DMS Settings" { spawn "dms" "ipc" "call" "settings" "focusOrToggle"; }
+    Mod+G hotkey-overlay-title="System Monitor" { spawn "dms" "ipc" "call" "processlist" "focusOrToggle"; }
+    Mod+Alt+N hotkey-overlay-title="Night Mode" { spawn "dms" "ipc" "call" "night" "toggle"; }
 
     // Use spawn-sh to run a shell command. Do this if you need pipes, multiple commands, etc.
     // Note: the entire command goes as a single argument. It's passed verbatim to `sh -c`.

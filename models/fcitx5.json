@@ -1,0 +1,54 @@
+{
+  "default": {
+    "description": "Japanese input",
+    "check": ["sh", "-c", "command -v fcitx5"],
+    "configs": [
+      {
+        "description": "Fcitx5 configs",
+        "src": "./configs/fcitx5",
+        "dst": "${HOME}/.config/fcitx5"
+      },
+      {
+        "description": "Fcitx5 environment",
+        "src": "./configs/environment.d/fcitx5.conf",
+        "dst": "${HOME}/.config/environment.d/fcitx5.conf"
+      }
+    ]
+  },
+  "arch": {
+    "installs": [
+      {
+        "description": "Install fcitx5 and mozc",
+        "check": [
+          "sh",
+          "-c",
+          "pacman -Q fcitx5 fcitx5-mozc fcitx5-gtk fcitx5-qt fcitx5-configtool >/dev/null 2>&1"
+        ],
+        "commands": [
+          [
+            "sudo",
+            "pacman",
+            "-S",
+            "fcitx5",
+            "fcitx5-mozc",
+            "fcitx5-gtk",
+            "fcitx5-qt",
+            "fcitx5-configtool"
+          ]
+        ],
+        "reverses": [
+          [
+            "sudo",
+            "pacman",
+            "-Runs",
+            "fcitx5",
+            "fcitx5-mozc",
+            "fcitx5-gtk",
+            "fcitx5-qt",
+            "fcitx5-configtool"
+          ]
+        ]
+      }
+    ]
+  }
+}

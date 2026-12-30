@@ -4,3 +4,4 @@ configs/dms/.firstlaunch
 configs/dms/.changelog-*
 configs/dms/wallpapers/*
 !configs/dms/wallpapers/.gitkeep
+configs/fcitx5/conf/cached_layouts
