@@ -1,0 +1,13 @@
+{
+  "bgBlur": 8,
+  "heroPosX": 0.5,
+  "heroPosY": 0.5,
+  "heroStrength": 0.3786,
+  "horizonColor": "#ffc777",
+  "horizonMode": "auto",
+  "radius": 16,
+  "resultSettleMs": 360,
+  "showGreeting": true,
+  "showWeather": true,
+  "variant": "orpheus"
+}

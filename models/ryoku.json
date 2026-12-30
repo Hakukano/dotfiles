@@ -1,0 +1,163 @@
+{
+  "default": {
+    "description": "Ryoku desktop settings",
+    "check": [
+      "sh",
+      "-c",
+      "command -v ryoku"
+    ],
+    "dependencies": [
+      "neovim",
+      "zsh"
+    ]
+  },
+  "arch": {
+    "installs": [
+      {
+        "description": "Link niri overrides",
+        "check": [
+          "sh",
+          "-c",
+          "[ \"${HOME}/.config/niri/user.kdl\" -ef \"${PWD}/configs/ryoku/niri/user.kdl\" ]"
+        ],
+        "commands": [
+          [
+            "ln",
+            "-sfb",
+            "${PWD}/configs/ryoku/niri/user.kdl",
+            "${HOME}/.config/niri/user.kdl"
+          ]
+        ],
+        "reverses": [
+          [
+            "cp",
+            "--remove-destination",
+            "configs/ryoku/niri/user.kdl",
+            "${HOME}/.config/niri/user.kdl"
+          ]
+        ]
+      },
+      {
+        "description": "Ignore files Ryoku writes into this repo",
+        "check": [
+          "sh",
+          "-c",
+          "grep -qxF /configs/zsh/configs/ryoku.zsh .git/info/exclude"
+        ],
+        "commands": [
+          [
+            "sh",
+            "-c",
+            "mkdir -p .git/info && cat configs/ryoku/gitignore >> .git/info/exclude"
+          ]
+        ],
+        "reverses": [
+          [
+            "sed",
+            "-i",
+            "/ryoku/d;/^\\/configs\\/nvim\\/lua\\/config\\/$/d",
+            ".git/info/exclude"
+          ]
+        ]
+      },
+      {
+        "description": "Load Ryoku in zsh",
+        "check": [
+          "sh",
+          "-c",
+          "grep -q ryoku.zsh \"${HOME}/.config/zsh/local.zsh\""
+        ],
+        "commands": [
+          [
+            "sh",
+            "-c",
+            "echo '[[ -r ~/.config/zsh/ryoku.zsh ]] && source ~/.config/zsh/ryoku.zsh' >> \"${HOME}/.config/zsh/local.zsh\""
+          ]
+        ],
+        "reverses": [
+          [
+            "sed",
+            "-i",
+            "/ryoku\\.zsh/d",
+            "${HOME}/.config/zsh/local.zsh"
+          ]
+        ]
+      },
+      {
+        "description": "Keep own neovim theme and dashboard",
+        "check": [
+          "sh",
+          "-c",
+          "[ \"$(cat \"${HOME}/.config/nvim/lua/plugins/ryoku.lua\" \"${HOME}/.config/nvim/lua/plugins/ryoku-dashboard.lua\" | sort -u)\" = 'return {}' ]"
+        ],
+        "commands": [
+          [
+            "sh",
+            "-c",
+            "echo 'return {}' | tee \"${HOME}/.config/nvim/lua/plugins/ryoku.lua\" \"${HOME}/.config/nvim/lua/plugins/ryoku-dashboard.lua\" >/dev/null"
+          ]
+        ],
+        "reverses": [
+          [
+            "rm",
+            "-f",
+            "${HOME}/.config/nvim/lua/plugins/ryoku.lua",
+            "${HOME}/.config/nvim/lua/plugins/ryoku-dashboard.lua"
+          ]
+        ]
+      },
+      {
+        "description": "Map Caps Lock to Control on the login screen",
+        "check": [
+          "grep",
+          "-qs",
+          "ctrl:nocaps",
+          "/etc/X11/xorg.conf.d/00-keyboard.conf"
+        ],
+        "commands": [
+          [
+            "localectl",
+            "--no-convert",
+            "set-x11-keymap",
+            "us",
+            "",
+            "",
+            "ctrl:nocaps"
+          ]
+        ],
+        "reverses": [
+          [
+            "localectl",
+            "--no-convert",
+            "set-x11-keymap",
+            "us",
+            "",
+            "",
+            ""
+          ]
+        ]
+      },
+      {
+        "description": "Restore Ryoku settings",
+        "check": [
+          "sh",
+          "-c",
+          "[ -f \"${HOME}/.local/state/dotfiles/ryoku-restored\" ]"
+        ],
+        "commands": [
+          [
+            "configs/ryoku/settings.sh",
+            "restore"
+          ]
+        ],
+        "reverses": [
+          [
+            "rm",
+            "-f",
+            "${HOME}/.local/state/dotfiles/ryoku-restored"
+          ]
+        ]
+      }
+    ]
+  }
+}

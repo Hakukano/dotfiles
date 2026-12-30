@@ -227,6 +227,26 @@ If the screen stays black after installing `nvidia`, log in on another tty with 
 sudo pacman -Rns nvidia-open nvidia-utils nvidia-prime
 ```
 
+### Ryoku
+
+On Arch, [Ryoku](https://github.com/Ryoku-dev/ryoku) is the desktop. Install it with its own installer, choose niri, log in once, then install `ryoku` with the wizard.
+
+Ryoku's installer replaces the `zsh`, `neovim` and `fcitx5` links with copies. Move `~/.zshrc`, `~/.config/zsh`, `~/.config/nvim` and `~/.config/environment.d/fcitx5.conf` away and install those models again before installing `ryoku`.
+
+Edit `configs/ryoku/niri/user.kdl` for niri overrides. Display settings such as the refresh rate depend on the hardware, so they go in `~/.config/niri/monitors_user.kdl` on each machine and not in this repo. After changing something in Ryoku Settings, copy it into this repo:
+
+```sh
+configs/ryoku/settings.sh save
+```
+
+Copy the settings from this repo back to the desktop:
+
+```sh
+configs/ryoku/settings.sh restore
+```
+
+The weather location and phone address are not saved. Do not run `restore` without saving first, unless the current settings can be replaced.
+
 ### Firewall
 
 `ufw` blocks incoming connections except SSH. Allow other ports by hand, for example for Wormhole:

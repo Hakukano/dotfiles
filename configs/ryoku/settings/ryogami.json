@@ -1,0 +1,44 @@
+{
+  "components": {
+    "wallpaperSelector": {
+      "displayMode": "slices",
+      "flipEffect": "Ash",
+      "lastAppliedKey": "wallhaven-jeew7y",
+      "sliceEdgeTilt": 0,
+      "sliceParallax": false,
+      "sliceShadows": true,
+      "sliceSpacing": 15,
+      "sliceWobble": true,
+      "tagCloudRows": "3"
+    }
+  },
+  "effects": {
+    "autoRecolor": false
+  },
+  "launch": {
+    "animation": "rise"
+  },
+  "motion": {
+    "filterSwapSpeed": "fast"
+  },
+  "overviewBackdrop": {
+    "blur": 45,
+    "blurEnabled": true,
+    "dim": 0,
+    "enabled": true,
+    "followWallpaper": true
+  },
+  "theme": {
+    "policy": "wallpaper",
+    "policyMigrated": true
+  },
+  "transition": {
+    "durationMs": 900,
+    "enabled": true,
+    "shader": "random"
+  },
+  "wallpaperMute": true,
+  "weRender": {
+    "fps": 30
+  }
+}

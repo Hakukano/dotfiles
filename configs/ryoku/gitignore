@@ -1,0 +1,7 @@
+/configs/nvim/.ryoku-lazyvim
+/configs/nvim/lua/config/
+/configs/nvim/lua/plugins/99-ryoku-user.lua
+/configs/nvim/lua/plugins/ryoku-dashboard.lua
+/configs/nvim/lua/plugins/ryoku.lua
+/configs/zsh/configs/ryoku-colors.zsh
+/configs/zsh/configs/ryoku.zsh
