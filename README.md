@@ -189,13 +189,13 @@ sudo systemctl enable sshd
 
 ## Before running install.sh
 
-- Install `paru` on Arch, see [Post-installation](#post-installation). The `asdf` and `niri` models need it.
+- Install `paru` on Arch, see [Post-installation](#post-installation). The `asdf` model needs it.
 - Run `mkdir -p ~/.config/environment.d`.
-- Move away any config that already exists, such as `~/.config/niri` or `~/.config/dms`. The wizard does not overwrite existing files.
+- Move away any config that already exists, such as `~/.config/nvim` or `~/.config/alacritty`. The wizard does not overwrite existing files.
 
 ## After running install.sh
 
-The wizard installs one model at a time. For the desktop, install `niri`, and also `nvidia` on laptops with Intel and NVIDIA graphics. Install `ufw` for a firewall and `fcitx5` for Japanese input.
+The wizard installs one model at a time. Install `nvidia` on laptops with Intel and NVIDIA graphics. Install `ufw` for a firewall and `fcitx5` for Japanese input.
 
 ### Shell
 
@@ -209,13 +209,9 @@ Create `~/.config/zsh/local.zsh`. It is ignored by git, so it has to be written 
 
 ```zsh
 export PATH="${ASDF_DATA_DIR:-$HOME/.asdf}/shims:$PATH"
-
-if [[ -o login && $TTY == /dev/tty1 && -z $WAYLAND_DISPLAY && -z $DISPLAY ]] && (( $+commands[niri-session] )); then
-    exec niri-session
-fi
 ```
 
-The first line makes tools installed by asdf available. Open a new shell after adding it, then run the wizard again for models that depend on asdf. The rest starts niri when logging in on tty1.
+This makes tools installed by asdf available. Open a new shell after adding it, then run the wizard again for models that depend on asdf.
 
 ### Tmux
 
@@ -223,26 +219,12 @@ Start tmux and press the prefix followed by `I` to install the plugins.
 
 ### Reboot
 
-Reboot after installing `niri` or `nvidia`. The sound firmware and the GPU driver are only loaded at boot.
+Reboot after installing `nvidia`. The GPU driver is only loaded at boot.
 
 If the screen stays black after installing `nvidia`, log in on another tty with `Ctrl+Alt+F3` and remove the driver:
 
 ```sh
 sudo pacman -Rns nvidia-open nvidia-utils nvidia-prime
-```
-
-### GTK colors and cursor
-
-Inside niri, open the app theming settings and click "Apply GTK colors":
-
-```sh
-dms ipc call settings openWith theme_apps
-```
-
-Set the cursor for GTK apps:
-
-```sh
-gsettings set org.gnome.desktop.interface cursor-theme Bibata-Modern-Classic
 ```
 
 ### Firewall
@@ -253,36 +235,14 @@ gsettings set org.gnome.desktop.interface cursor-theme Bibata-Modern-Classic
 sudo ufw allow 47800
 ```
 
-### Keyring
-
-Log out and back in after installing `niri`, so the keyring is unlocked with the login password.
-
 ### Japanese input
 
 Log out and back in after installing `fcitx5`. Switch between English and Japanese with `Super+Space`.
 
-### Wallpaper
-
-Images in `configs/dms/wallpapers` are ignored by git. Copy one there and select it:
-
-```sh
-dms ipc call wallpaper set ~/.config/dms/wallpapers/<image>
-```
-
-### Display
-
-The `output` block in `configs/niri/config.kdl` only matches one laptop panel. For another display, find its name and modes and add a block for it:
-
-```sh
-niri msg outputs
-```
-
 ### Checks
 
 ```sh
-wpctl status
 nvidia-smi
-journalctl --user -b -t niri | grep "render node"
 ```
 
-`wpctl status` should list the speakers under "Sinks". On hybrid laptops, niri should render on the Intel GPU. Use `prime-run <command>` to run an app on the NVIDIA GPU.
+On hybrid laptops, use `prime-run <command>` to run an app on the NVIDIA GPU.
