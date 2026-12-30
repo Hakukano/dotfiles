@@ -7,8 +7,7 @@
       "command -v ryoku"
     ],
     "dependencies": [
-      "neovim",
-      "zsh"
+      "neovim"
     ]
   },
   "arch": {
@@ -57,29 +56,6 @@
             "-i",
             "/ryoku/d;/^\\/configs\\/nvim\\/lua\\/config\\/$/d",
             ".git/info/exclude"
-          ]
-        ]
-      },
-      {
-        "description": "Load Ryoku in zsh",
-        "check": [
-          "sh",
-          "-c",
-          "grep -q ryoku.zsh \"${HOME}/.config/zsh/local.zsh\""
-        ],
-        "commands": [
-          [
-            "sh",
-            "-c",
-            "echo '[[ -r ~/.config/zsh/ryoku.zsh ]] && { source ~/.config/zsh/ryoku.zsh; source ~/.config/zsh/alias.zsh; }' >> \"${HOME}/.config/zsh/local.zsh\""
-          ]
-        ],
-        "reverses": [
-          [
-            "sed",
-            "-i",
-            "/ryoku\\.zsh/d",
-            "${HOME}/.config/zsh/local.zsh"
           ]
         ]
       },
