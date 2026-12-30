@@ -221,5 +221,30 @@
         "accent": "yellow"
       }
     }
-  }
+  },
+  "iconThemeDark": "Papirus-Dark",
+  "iconFolderRecolor": true,
+  "cursorSettings": {
+    "theme": "Bibata-Modern-Classic",
+    "size": 24,
+    "niri": {
+      "hideWhenTyping": false,
+      "hideAfterInactiveMs": 0
+    },
+    "hyprland": {
+      "hideOnKeyPress": false,
+      "hideOnTouch": false,
+      "inactiveTimeout": 0,
+      "warpOnMonitorChange": -1
+    },
+    "dwl": {
+      "cursorHideTimeout": 0
+    },
+    "mango": {
+      "cursorHideTimeout": 0
+    }
+  },
+  "popupTransparency": 0.8,
+  "compositorAnimationSlowdown": 0.75,
+  "blurEnabled": true
 }

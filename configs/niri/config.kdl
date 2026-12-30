@@ -110,6 +110,10 @@ input {
     position x=1280 y=0
 }
 
+output "California Institute of Technology 0x1626 0x00006002" {
+    mode "3200x2000@165.001"
+}
+
 // Settings that influence how windows are positioned and sized.
 // Find more information on the wiki:
 // https://niri-wm.github.io/niri/Configuration:-Layout
@@ -271,6 +275,8 @@ layout {
 // Note that running niri as a session supports xdg-desktop-autostart,
 // which may be more convenient to use.
 // See the binds section below for more spawn examples.
+
+spawn-at-startup "~/.config/niri/scripts/idle-dim.sh" "run"
 
 // To run a shell command (with variables, pipes, etc.), use spawn-sh-at-startup:
 // spawn-sh-at-startup "qs -c ~/source/qs/MyAwesomeShell"

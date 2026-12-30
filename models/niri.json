@@ -73,7 +73,7 @@
         "check": [
           "sh",
           "-c",
-          "pacman -Q ttf-jetbrains-mono-nerd noto-fonts-emoji >/dev/null 2>&1"
+          "pacman -Q ttf-jetbrains-mono-nerd noto-fonts-emoji noto-fonts-cjk >/dev/null 2>&1"
         ],
         "commands": [
           [
@@ -81,7 +81,8 @@
             "pacman",
             "-S",
             "ttf-jetbrains-mono-nerd",
-            "noto-fonts-emoji"
+            "noto-fonts-emoji",
+            "noto-fonts-cjk"
           ]
         ],
         "reverses": [
@@ -90,9 +91,42 @@
             "pacman",
             "-Runs",
             "ttf-jetbrains-mono-nerd",
-            "noto-fonts-emoji"
+            "noto-fonts-emoji",
+            "noto-fonts-cjk"
           ]
         ]
+      },
+      {
+        "description": "Install icon, cursor and GTK themes",
+        "check": [
+          "sh",
+          "-c",
+          "pacman -Q papirus-icon-theme adw-gtk-theme bibata-cursor-theme-bin >/dev/null 2>&1"
+        ],
+        "commands": [
+          [
+            "paru",
+            "-S",
+            "papirus-icon-theme",
+            "adw-gtk-theme",
+            "bibata-cursor-theme-bin"
+          ]
+        ],
+        "reverses": [
+          [
+            "paru",
+            "-Runs",
+            "papirus-icon-theme",
+            "adw-gtk-theme",
+            "bibata-cursor-theme-bin"
+          ]
+        ]
+      },
+      {
+        "description": "Install idle dimming",
+        "check": ["sh", "-c", "command -v swayidle"],
+        "commands": [["sudo", "pacman", "-S", "swayidle"]],
+        "reverses": [["sudo", "pacman", "-Runs", "swayidle"]]
       },
       {
         "description": "Install audio packages",
