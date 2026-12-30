@@ -71,7 +71,7 @@
           [
             "sh",
             "-c",
-            "echo '[[ -r ~/.config/zsh/ryoku.zsh ]] && source ~/.config/zsh/ryoku.zsh' >> \"${HOME}/.config/zsh/local.zsh\""
+            "echo '[[ -r ~/.config/zsh/ryoku.zsh ]] && { source ~/.config/zsh/ryoku.zsh; source ~/.config/zsh/alias.zsh; }' >> \"${HOME}/.config/zsh/local.zsh\""
           ]
         ],
         "reverses": [
