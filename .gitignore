@@ -1,1 +1,4 @@
 .DS_Store
+configs/dms/firefox.css
+configs/dms/.firstlaunch
+configs/dms/.changelog-*

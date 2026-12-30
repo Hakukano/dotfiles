@@ -1,0 +1,65 @@
+{
+  "default": {
+    "description": "NVIDIA hybrid GPU setup",
+    "check": ["sh", "-c", "command -v nvidia-smi"]
+  },
+  "arch": {
+    "installs": [
+      {
+        "description": "Install NVIDIA and Intel GPU drivers",
+        "check": [
+          "sh",
+          "-c",
+          "pacman -Q nvidia-open nvidia-utils nvidia-prime vulkan-intel >/dev/null 2>&1"
+        ],
+        "commands": [
+          [
+            "sudo",
+            "pacman",
+            "-Syu",
+            "nvidia-open",
+            "nvidia-utils",
+            "nvidia-prime",
+            "vulkan-intel"
+          ]
+        ],
+        "reverses": [
+          [
+            "sudo",
+            "pacman",
+            "-Runs",
+            "nvidia-open",
+            "nvidia-utils",
+            "nvidia-prime",
+            "vulkan-intel"
+          ]
+        ]
+      },
+      {
+        "description": "Limit niri VRAM usage on NVIDIA",
+        "check": [
+          "sh",
+          "-c",
+          "cmp -s configs/nvidia/50-niri-vram.json /etc/nvidia/nvidia-application-profiles-rc.d/50-niri-vram.json"
+        ],
+        "commands": [
+          [
+            "sudo",
+            "install",
+            "-Dm644",
+            "configs/nvidia/50-niri-vram.json",
+            "/etc/nvidia/nvidia-application-profiles-rc.d/50-niri-vram.json"
+          ]
+        ],
+        "reverses": [
+          [
+            "sudo",
+            "rm",
+            "-f",
+            "/etc/nvidia/nvidia-application-profiles-rc.d/50-niri-vram.json"
+          ]
+        ]
+      }
+    ]
+  }
+}

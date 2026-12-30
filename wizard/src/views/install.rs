@@ -24,48 +24,68 @@ fn install(model: &Model, models: &Models) -> InquireResult<()> {
     }
 
     let missing_dependencies = models.missing_dependencies(model);
-    if missing_dependencies.is_empty() {
-        if Confirm::new("Install this model?")
-            .with_default(false)
-            .prompt()?
-        {
-            execute!(
-                io::stdout(),
-                SetForegroundColor(Color::Yellow),
-                Print(format!("\nInstalling {}\n", model.description())),
-                ResetColor
-            )?;
-            if let Err(err) = model.install() {
-                execute!(
-                    io::stderr(),
-                    SetForegroundColor(Color::Red),
-                    Print(format!("Cannot install model: {}\n\n", err)),
-                    ResetColor
-                )?;
-            }
-        }
-        execute!(io::stdout(), Print("\n"))?;
-    } else {
+    if !missing_dependencies.is_empty() {
         execute!(
             io::stderr(),
             SetForegroundColor(Color::Red),
             Print(format!(
-                "Missing dependency: {}\n\n",
+                "Missing dependency for {}: {}\n\n",
+                model.description(),
                 missing_dependencies.join(", ")
             )),
             ResetColor
         )?;
-        if Confirm::new("Install all dependencies?")
+        if !Confirm::new("Install all dependencies?")
             .with_default(false)
             .prompt()?
         {
-            missing_dependencies
-                .iter()
-                .filter_map(|dep| models.get(dep.as_str()).map(|model| install(model, models)))
-                .collect::<InquireResult<Vec<_>>>()?;
+            execute!(io::stdout(), Print("\n"))?;
+            return Ok(());
         }
         execute!(io::stdout(), Print("\n"))?;
+
+        for dependency in missing_dependencies.iter() {
+            if let Some(dependency) = models.get(dependency) {
+                install(dependency, models)?;
+            }
+        }
+
+        let missing_dependencies = models.missing_dependencies(model);
+        if !missing_dependencies.is_empty() {
+            execute!(
+                io::stderr(),
+                SetForegroundColor(Color::Red),
+                Print(format!(
+                    "Skipping {}, dependencies still missing: {}\n\n",
+                    model.description(),
+                    missing_dependencies.join(", ")
+                )),
+                ResetColor
+            )?;
+            return Ok(());
+        }
     }
+
+    if Confirm::new(&format!("Install {}?", model.description()))
+        .with_default(false)
+        .prompt()?
+    {
+        execute!(
+            io::stdout(),
+            SetForegroundColor(Color::Yellow),
+            Print(format!("\nInstalling {}\n", model.description())),
+            ResetColor
+        )?;
+        if let Err(err) = model.install() {
+            execute!(
+                io::stderr(),
+                SetForegroundColor(Color::Red),
+                Print(format!("Cannot install model: {}\n\n", err)),
+                ResetColor
+            )?;
+        }
+    }
+    execute!(io::stdout(), Print("\n"))?;
     Ok(())
 }
 

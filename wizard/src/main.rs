@@ -1,8 +1,20 @@
+use std::process::ExitCode;
+
+use inquire::InquireError;
+
 mod models;
 mod views;
 
-fn main() {
+fn main() -> ExitCode {
     let models = models::Models::new();
 
-    views::run(&models).unwrap();
+    match views::run(&models) {
+        Ok(()) | Err(InquireError::OperationCanceled | InquireError::OperationInterrupted) => {
+            ExitCode::SUCCESS
+        }
+        Err(err) => {
+            eprintln!("{err}");
+            ExitCode::FAILURE
+        }
+    }
 }

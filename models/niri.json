@@ -1,0 +1,130 @@
+{
+  "default": {
+    "description": "Niri setup",
+    "check": ["sh", "-c", "command -v niri"],
+    "configs": [
+      {
+        "description": "Niri configs",
+        "src": "./configs/niri",
+        "dst": "${HOME}/.config/niri"
+      },
+      {
+        "description": "DMS configs",
+        "src": "./configs/dms",
+        "dst": "${HOME}/.config/dms"
+      }
+    ]
+  },
+  "arch": {
+    "installs": [
+      {
+        "description": "Install niri and DMS packages",
+        "check": [
+          "sh",
+          "-c",
+          "pacman -Q niri xwayland-satellite xdg-desktop-portal-gnome xdg-desktop-portal-gtk alacritty dux-shell matugen cava qt6-multimedia-ffmpeg >/dev/null 2>&1"
+        ],
+        "commands": [
+          [
+            "sudo",
+            "pacman",
+            "-Syu",
+            "niri",
+            "xwayland-satellite",
+            "xdg-desktop-portal-gnome",
+            "xdg-desktop-portal-gtk",
+            "alacritty",
+            "dux-shell",
+            "matugen",
+            "cava",
+            "qt6-multimedia-ffmpeg"
+          ]
+        ],
+        "reverses": [
+          [
+            "sudo",
+            "pacman",
+            "-Runs",
+            "niri",
+            "xwayland-satellite",
+            "xdg-desktop-portal-gnome",
+            "xdg-desktop-portal-gtk",
+            "dux-shell",
+            "matugen",
+            "cava",
+            "qt6-multimedia-ffmpeg"
+          ]
+        ]
+      },
+      {
+        "description": "Start DMS with niri",
+        "check": [
+          "sh",
+          "-c",
+          "[ -L \"${HOME}/.config/systemd/user/niri.service.wants/dms.service\" ]"
+        ],
+        "commands": [
+          ["systemctl", "--user", "add-wants", "niri.service", "dms"]
+        ],
+        "reverses": [["systemctl", "--user", "disable", "dms"]]
+      },
+      {
+        "description": "Install fonts",
+        "check": [
+          "sh",
+          "-c",
+          "pacman -Q ttf-jetbrains-mono-nerd noto-fonts-emoji >/dev/null 2>&1"
+        ],
+        "commands": [
+          [
+            "sudo",
+            "pacman",
+            "-S",
+            "ttf-jetbrains-mono-nerd",
+            "noto-fonts-emoji"
+          ]
+        ],
+        "reverses": [
+          [
+            "sudo",
+            "pacman",
+            "-Runs",
+            "ttf-jetbrains-mono-nerd",
+            "noto-fonts-emoji"
+          ]
+        ]
+      },
+      {
+        "description": "Install audio packages",
+        "check": [
+          "sh",
+          "-c",
+          "pacman -Q sof-firmware wireplumber pipewire-pulse >/dev/null 2>&1"
+        ],
+        "commands": [
+          ["sudo", "pacman", "-S", "sof-firmware", "wireplumber", "pipewire-pulse"],
+          [
+            "systemctl",
+            "--user",
+            "enable",
+            "--now",
+            "wireplumber.service",
+            "pipewire-pulse.socket"
+          ]
+        ],
+        "reverses": [
+          [
+            "systemctl",
+            "--user",
+            "disable",
+            "--now",
+            "wireplumber.service",
+            "pipewire-pulse.socket",
+            "pipewire-pulse.service"
+          ],
+          ["sudo", "pacman", "-Runs", "sof-firmware", "wireplumber", "pipewire-pulse"]
+        ]
+      }
+    ]
+  }
+}
